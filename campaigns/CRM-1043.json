@@ -1,0 +1,17 @@
+{
+  "campaign_id": "CRM-1043",
+  "name": "Post-roast degreaser",
+  "channel": "email",
+  "send_at": "2026-11-18T09:00:00-08:00",
+  "audience": "Kitchen category buyers",
+  "featured_skus": [
+    "SH-101"
+  ],
+  "content": {
+    "subject": "The degreaser for after the holiday roast",
+    "preheader": "Stovetops, range hoods and baking sheets, sorted.",
+    "body": "Hi {{${first_name} | default: 'there'}},\n\nRoasting pans and stovetops take a beating this time of year. Our Citrus Degreaser cuts through baked-on grease without heavy scrubbing.\n\nSpray, wait a minute, wipe. That's it.\n\nCitrus Degreaser, $11\n\nFree shipping on orders over $50.",
+    "cta_text": "Shop the degreaser",
+    "cta_url": "https://www.sudhaven.com/products/citrus-degreaser?utm_source=braze&utm_medium=email&utm_campaign=CRM-1043"
+  }
+}

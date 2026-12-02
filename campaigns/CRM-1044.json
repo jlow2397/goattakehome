@@ -1,0 +1,13 @@
+{
+  "campaign_id": "CRM-1044",
+  "name": "Guest-ready bathroom",
+  "channel": "sms",
+  "send_at": "2026-11-18T12:00:00-08:00",
+  "audience": "SMS subscribers, bathroom buyers",
+  "featured_skus": [
+    "SH-104"
+  ],
+  "content": {
+    "body": "SudHaven: Guests this weekend? Eucalyptus Bathroom Cleaner, $13, cuts soap scum fast. https://go.sudhaven.com/bath"
+  }
+}

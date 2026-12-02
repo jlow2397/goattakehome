@@ -1,0 +1,17 @@
+{
+  "campaign_id": "CRM-1048",
+  "name": "Floor cleaner small batch",
+  "channel": "email",
+  "send_at": "2026-11-19T14:00:00-08:00",
+  "audience": "Floors category buyers",
+  "featured_skus": [
+    "SH-108"
+  ],
+  "content": {
+    "subject": "Cedar & Sage is nearly sold out",
+    "preheader": "Our most-requested floor cleaner, in a small batch.",
+    "body": "Hi {{${first_name} | default: 'there'}},\n\nCedar & Sage Floor Cleaner is back in a small batch. It's made for sealed wood, tile and laminate, and there's no rinsing needed.\n\nOnly 50 left, so grab one if it's on your list.\n\nCedar & Sage Floor Cleaner, $15\n\nMade with plant-derived ingredients.",
+    "cta_text": "Shop floor cleaner",
+    "cta_url": "https://www.sudhaven.com/products/cedar-sage-floor-cleaner?utm_source=braze&utm_medium=email&utm_campaign=CRM-1048"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "campaign_id": "CRM-1041",
+  "name": "Refill kit restock",
+  "channel": "email",
+  "send_at": "2026-11-17T09:00:00-08:00",
+  "audience": "Bought a spray bottle, no refill purchase in 90 days",
+  "featured_skus": [
+    "SH-106"
+  ],
+  "content": {
+    "subject": "Your refill kit is back in stock",
+    "preheader": "Three concentrates that fit the bottle you already have.",
+    "body": "Hi {{${first_name} | default: 'there'}},\n\nOur Starter Refill Kit is back. It comes with three concentrates (all-purpose, glass and bathroom) that mix with water in the bottle you already own.\n\nOnly 30 kits left in this batch, so if you've been meaning to restock, now's a good time.\n\nStarter Refill Kit, $38\n\nFree shipping on orders over $50.",
+    "cta_text": "Shop the refill kit",
+    "cta_url": "https://www.sudhaven.com/products/starter-refill-kit?utm_source=braze&utm_medium=email&utm_campaign=CRM-1041"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "campaign_id": "CRM-1051",
+  "name": "Grout scrub",
+  "channel": "email",
+  "send_at": "2026-11-20T09:00:00-08:00",
+  "audience": "Bathroom category buyers",
+  "featured_skus": [
+    "SH-109"
+  ],
+  "content": {
+    "subject": "Make your grout look new again",
+    "preheader": "A scrub paste for tile lines and shower corners.",
+    "body": "Hi {{${first_name} | default: 'there'}},\n\nGrout darkens slowly, so it's easy to miss until guests are on the way. Our Grout & Tile Scrub is a thick paste that clings to tile lines and lifts built-up grime with a stiff brush.\n\nGrout & Tile Scrub, $13\n\nFree shipping on orders over $50.",
+    "cta_text": "Shop the scrub",
+    "cta_url": "https://www.sudhaven.com/products/grout-tile-scrub?utm_source=braze&utm_medium=email&utm_campaign=CRM-1051"
+  }
+}

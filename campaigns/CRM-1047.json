@@ -1,0 +1,17 @@
+{
+  "campaign_id": "CRM-1047",
+  "name": "Laundry sheets stock-up",
+  "channel": "email",
+  "send_at": "2026-11-19T09:00:00-08:00",
+  "audience": "Laundry category buyers",
+  "featured_skus": [
+    "SH-107"
+  ],
+  "content": {
+    "subject": "Almost gone: our unscented laundry sheets",
+    "preheader": "Last chance to stock up before they sell out.",
+    "body": "Hi {{${first_name} | default: 'there'}},\n\nOur Unscented Laundry Detergent Sheets are almost gone. Each pack covers 60 loads and dissolves in hot or cold water.\n\nThis is your last chance to stock up.\n\nUnscented Laundry Detergent Sheets, $16\n\nFree shipping on orders over $50.",
+    "cta_text": "Stock up",
+    "cta_url": "https://www.sudhaven.com/products/unscented-laundry-detergent-sheets?utm_source=braze&utm_medium=email&utm_campaign=CRM-1047"
+  }
+}

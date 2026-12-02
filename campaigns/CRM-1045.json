@@ -1,0 +1,17 @@
+{
+  "campaign_id": "CRM-1045",
+  "name": "Multi-surface spray for families",
+  "channel": "email",
+  "send_at": "2026-11-18T15:00:00-08:00",
+  "audience": "Customers with kids or pets (survey)",
+  "featured_skus": [
+    "SH-114"
+  ],
+  "content": {
+    "subject": "One spray for every surface",
+    "preheader": "Counters, tables, sinks and stainless steel, with no added scent.",
+    "body": "Hi {{${first_name} | default: 'there'}},\n\nOur Fragrance-Free Multi-Surface Spray works on counters, tables, sinks and stainless steel, with no added scent.\n\nNon-toxic, so it's safe around kids and pets.\n\nFragrance-Free Multi-Surface Spray, $12\n\nPlant-based formula.",
+    "cta_text": "Shop the spray",
+    "cta_url": "https://www.sudhaven.com/products/fragrance-free-multi-surface-spray?utm_source=braze&utm_medium=email&utm_campaign=CRM-1045"
+  }
+}

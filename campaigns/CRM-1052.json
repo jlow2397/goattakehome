@@ -1,0 +1,13 @@
+{
+  "campaign_id": "CRM-1052",
+  "name": "Laundry sheets SMS",
+  "channel": "sms",
+  "send_at": "2026-11-20T12:00:00-08:00",
+  "audience": "SMS subscribers, laundry buyers",
+  "featured_skus": [
+    "SH-107"
+  ],
+  "content": {
+    "body": "SudHaven: Laundry Detergent Sheets are back, $16 for 60 loads. Free shipping on orders over $50. https://go.sudhaven.com/sheets Reply STOP to opt out."
+  }
+}

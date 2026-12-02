@@ -1,0 +1,15 @@
+{
+  "campaign_id": "CRM-1049",
+  "name": "Dish brush",
+  "channel": "push",
+  "send_at": "2026-11-20T11:00:00-08:00",
+  "audience": "Push opt-ins, dish soap buyers",
+  "featured_skus": [
+    "SH-110"
+  ],
+  "content": {
+    "title": "A dish brush that lasts",
+    "body": "Stiff bristles for pans, and a replaceable head for when it wears out. Bamboo Dish Brush, $10.",
+    "url": "https://www.sudhaven.com/products/bamboo-dish-brush?utm_source=braze&utm_medium=push&utm_campaign=CRM-1049"
+  }
+}
