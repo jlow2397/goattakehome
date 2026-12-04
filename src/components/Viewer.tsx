@@ -5,7 +5,7 @@ import { ISSUE_LABEL, type IssueCode, type Review } from "@/lib/issues";
 import { renderTemplate } from "@/lib/personalization";
 import { requestReviews } from "@/lib/reviewClient";
 import type { Campaign } from "@/lib/types";
-import { clearUploads, decodeUploads, readUploadsRaw, saveUploads, subscribeUploads } from "@/lib/uploads";
+import { clearUploads, decodeUploads, readUploadsRaw, saveUploads, subscribeUploads, type StoredUpload } from "@/lib/uploads";
 import { Progress } from "./Progress";
 import { ReferencePanel, type CatalogRow, type ReferenceTab } from "./ReferenceDrawer";
 import { UploadModal } from "./UploadModal";
@@ -131,24 +131,24 @@ export function Viewer({
     return () => window.removeEventListener("keydown", onKey);
   }, [index, visible.length, modalOpen, select]);
 
-  function afterSave(saved: Campaign[]) {
+  const [summary, setSummary] = useState<{ id: number; total: number; good: number } | null>(null);
+  const clearSummary = useCallback(() => setSummary(null), []);
+
+  function afterSave(saved: StoredUpload[]) {
     if (!saved.length) return;
     setChannel("all");
     setStatus("all");
-    setKey(saved[0].campaign_id);
+    setKey(saved[0].campaign.campaign_id);
+    setSummary({ id: Date.now(), total: saved.length, good: saved.filter((u) => u.review?.status === "ready").length });
   }
 
   async function loadSamples() {
     setSampleState({ progress: { done: 0, total: samples.length } });
     try {
       const reviews = await requestReviews(samples, (done, total) => setSampleState({ progress: { done, total } }));
-      saveUploads(
-        samples.map((campaign, i) => ({
-          campaign,
-          review: reviews[i] ?? null,
-        })),
-      );
-      afterSave(samples);
+      const uploads = samples.map((campaign, i) => ({ campaign, review: reviews[i] ?? null }));
+      saveUploads(uploads);
+      afterSave(uploads);
       setSampleState({ progress: null });
     } catch (e) {
       setSampleState({ progress: null, error: (e as Error).message });
@@ -261,10 +261,64 @@ export function Viewer({
           onClose={() => setModalOpen(false)}
           onSaved={(uploads) => {
             saveUploads(uploads);
-            afterSave(uploads.map((u) => u.campaign));
+            afterSave(uploads);
           }}
         />
       )}
+
+      {summary && <UploadSummary key={summary.id} total={summary.total} good={summary.good} onDone={clearSummary} />}
+    </div>
+  );
+}
+
+const SUMMARY_MS = 5000;
+const FADE_MS = 300;
+
+/** "You uploaded 12 messages…": fades in after an upload is reviewed, fades out after 5 seconds. */
+function UploadSummary({ total, good, onDone }: { total: number; good: number; onDone: () => void }) {
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    // Mount hidden, then flip to shown on the next tick so the fade-in transition runs.
+    const show = setTimeout(() => setShown(true), 20);
+    const hide = setTimeout(() => setShown(false), SUMMARY_MS);
+    const done = setTimeout(onDone, SUMMARY_MS + FADE_MS);
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+      clearTimeout(done);
+    };
+  }, [onDone]);
+
+  const review = total - good;
+  const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+  return (
+    <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex justify-center px-4">
+      <div
+        role="status"
+        aria-live="polite"
+        style={{ transitionDuration: `${FADE_MS}ms` }}
+        className={`rounded-xl bg-neutral-900 px-4 py-3 text-sm text-white shadow-lg transition-all ease-out motion-reduce:transition-none ${
+          shown ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+        }`}
+      >
+        <p className="font-medium">
+          You uploaded {total} {plural(total, "message", "messages")}.
+        </p>
+        <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-neutral-300">
+          {review > 0 && (
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-red-500" />
+              {review === total && total > 1 ? "All" : review} {plural(review, "needs", "need")} a review
+            </span>
+          )}
+          {good > 0 && (
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              {good === total && total > 1 ? "All" : good} {plural(good, "is", "are")} good to send
+            </span>
+          )}
+        </p>
+      </div>
     </div>
   );
 }

@@ -10,7 +10,8 @@ import type { Campaign, Report } from "./types";
  * Override with CAMPAIGN_DATA_DIR to point at a new week's drafts.
  */
 export function dataRoot() {
-  return path.resolve(process.env.CAMPAIGN_DATA_DIR ?? process.cwd());
+  // turbopackIgnore: the data files are listed in next.config.ts, so the bundler needn't scan the whole project.
+  return path.resolve(/* turbopackIgnore: true */ process.env.CAMPAIGN_DATA_DIR ?? process.cwd());
 }
 
 export function loadCampaigns(dir: string) {

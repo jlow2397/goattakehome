@@ -23,7 +23,7 @@ export const MODEL = "claude-haiku-5-5";
 const PROMPT_VERSION = 3;
 /** Claude Haiku 5.5 list prices, USD per million tokens, for prompts up to 100K tokens (ours are ~2K). */
 const PRICE_PER_MTOK = { input: 0.1, output: 0.5, cacheWrite: 0.125, cacheRead: 0.01 };
-const CACHE_DIR = path.join(process.cwd(), ".cache", "reviews");
+const CACHE_DIR = path.join(/* turbopackIgnore: true */ process.cwd(), ".cache", "reviews");
 const CONTENT_FIELDS = ["subject", "preheader", "body", "cta_text", "cta_url", "title", "url"] as const;
 /** Problems no copy edit can fix; the result text tells the team what to do instead. */
 const NOT_FIXABLE_IN_COPY: IssueCode[] = ["OUT_OF_STOCK", "UNKNOWN_PRODUCT"];
